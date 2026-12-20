@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "8027022c-b5d7-4dce-87f6-d08444be475d",
-    "name": "New Collection",
+    "name": "DummyJSON API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "52589317",
     "_collection_link": "https://go.postman.co/collection/52589317-8027022c-b5d7-4dce-87f6-d08444be475d?source=collection_link"
@@ -15,7 +15,21 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Access token exists\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.accessToken).to.exist;\r\n});\r\n\r\npm.test(\"Username matches\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.username).to.eql(\"emilys\");\r\n});\r\nvar jsonData = pm.response.json();\r\npm.collectionVariables.set(\"token\", jsonData.accessToken);"
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Access token exists\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.accessToken).to.exist;",
+              "});",
+              "",
+              "pm.test(\"Username matches\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.username).to.eql(\"emilys\");",
+              "});",
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set(\"token\", jsonData.accessToken);"
             ]
           }
         }
@@ -33,11 +47,9 @@
           }
         },
         "url": {
-          "raw": "https://dummyjson.com/auth/login",
-          "protocol": "https",
+          "raw": "{{base_url}}/auth/login",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "auth",
@@ -55,7 +67,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Error message exists\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.exist;\r\n});"
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Error message exists\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.message).to.exist;",
+              "});"
             ]
           }
         }
@@ -73,11 +92,9 @@
           }
         },
         "url": {
-          "raw": "https://dummyjson.com/auth/login",
-          "protocol": "https",
+          "raw": "{{base_url}}/auth/login",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "auth",
@@ -95,7 +112,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -123,11 +142,9 @@
           }
         },
         "url": {
-          "raw": "https://dummyjson.com/products/add",
-          "protocol": "https",
+          "raw": "{{base_url}}/products/add",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products",
@@ -145,7 +162,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code check (no auth)\", function () {\r\n    pm.response.to.have.status(pm.response.code);\r\n});"
+              "pm.test(\"Known behavior: sandbox accepts request without token (201)\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
             ]
           }
         }
@@ -163,11 +182,9 @@
           }
         },
         "url": {
-          "raw": "https://dummyjson.com/products/add",
-          "protocol": "https",
+          "raw": "{{base_url}}/products/add",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products",
@@ -185,7 +202,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Products array exists\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.products).to.be.an('array');\r\n});"
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Products array exists\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.products).to.be.an('array');",
+              "});"
             ]
           }
         }
@@ -194,11 +218,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dummyjson.com/products",
-          "protocol": "https",
+          "raw": "{{base_url}}/products",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products"
@@ -215,7 +237,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Product id matches\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.id).to.eql(1);\r\n});"
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Product id matches\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(1);",
+              "});"
             ]
           }
         }
@@ -224,11 +253,9 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dummyjson.com/products/1",
-          "protocol": "https",
+          "raw": "{{base_url}}/products/1",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products",
@@ -246,7 +273,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Title updated correctly\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.title).to.eql(\"منتج محدّث\");\r\n});"
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Title updated correctly\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title).to.eql(\"منتج محدّث\");",
+              "});"
             ]
           }
         }
@@ -264,11 +298,9 @@
           }
         },
         "url": {
-          "raw": "https://dummyjson.com/products/1",
-          "protocol": "https",
+          "raw": "{{base_url}}/products/1",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products",
@@ -286,7 +318,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"isDeleted flag is true\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.isDeleted).to.eql(true);\r\n});"
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"isDeleted flag is true\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.isDeleted).to.eql(true);",
+              "});"
             ]
           }
         }
@@ -295,11 +334,9 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://dummyjson.com/products/1",
-          "protocol": "https",
+          "raw": "{{base_url}}/products/1",
           "host": [
-            "dummyjson",
-            "com"
+            "{{base_url}}"
           ],
           "path": [
             "products",
