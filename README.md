@@ -22,7 +22,7 @@ The goal of this project is to practice real-world API testing: designing test c
 |---|---|
 | `api-testing-collection.json` | The Postman Collection (8 requests with tests) |
 | `dummyjson-dev.postman_environment.json` | Environment file (contains only `base_url`, no secrets) |
-| `screenshots/runner-results.png` | Collection Runner result (15/15 passed) |
+| `runner-results.png` | Collection Runner result (15/15 passed) |
 | `README.md` | Project documentation |
 
 ---
@@ -63,7 +63,7 @@ Executed with Postman **Collection Runner** using the `DummyJSON - Dev` environm
 | Assertions failed | **0** |
 | Errors | **0** |
 
-![Collection Runner results](screenshots/runner-results.png)
+![Collection Runner results](runner-results.png)
 
 ---
 
