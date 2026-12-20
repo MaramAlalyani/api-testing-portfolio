@@ -1,109 +1,87 @@
 # DummyJSON API Testing Project
 
-## 📋 Overview
+📋 Overview
 
-This project demonstrates a complete API testing suite built with **Postman**, covering authentication, CRUD operations, and security testing against the [DummyJSON](https://dummyjson.com) public API.
+A complete API test suite built with Postman, covering authentication, CRUD operations, negative testing, and a security observation against the public DummyJSON API.
 
-The goal of this project was to practice real-world API testing skills: designing test cases, validating responses, handling authentication tokens, and identifying potential security issues.
+The goal of this project is to practice real-world API testing: designing test cases, writing automated assertions, handling authentication tokens, using environments, and running the whole suite with the Collection Runner.
 
----
+🛠️ Tools & Technologies
+Postman — API client, test scripts, Environments, Collection Runner
+JavaScript — Postman test scripts (assertions)
+DummyJSON API — public REST API used as the test target
+📁 Repository Contents
+File	Description
+api-testing-collection.json	The Postman Collection (8 requests with tests)
+dummyjson-dev.postman_environment.json	Environment file (contains only base_url, no secrets)
+screenshots/runner-results.png	Collection Runner result (15/15 passed)
+README.md	Project documentation
+🧪 Test Suite
+Authentication
+Request	Method	Endpoint	Purpose
+Login - Valid	POST	/auth/login	Valid credentials return a token and the correct username
+Login - Invalid	POST	/auth/login	Wrong password is rejected with an error message
+Products (CRUD)
+Request	Method	Endpoint	Purpose
+Get All Products	GET	/products	Returns a list of products
+Get single product	GET	/products/1	Returns the product with the requested ID
+Add product	POST	/products/add	Creates a product (with Bearer Token)
+Update product	PUT	/products/1	Updates a product
+Delete product	DELETE	/products/1	Deletes a product
+Security Observation
+Request	Method	Endpoint	Purpose
+Add Product - No Auth	POST	/products/add	Documents behavior when no token is sent
 
-## 🛠️ Tools & Technologies
+Total: 8 requests | 15 automated assertions
 
-- **Postman** — API client and test automation
-- **JavaScript** — Postman test scripts (assertions)
-- **DummyJSON API** — Public REST API used as the test target
+✅ Latest Run Result
 
----
+Executed with Postman Collection Runner using the DummyJSON - Dev environment:
 
-## 📁 Project Structure
+Metric	Result
+Assertions passed	15
+Assertions failed	0
+Errors	0
 
-The Postman Collection is organized into the following sections:
+Collection Runner results
 
-### 1. Authentication
-| Request | Method | Endpoint | Purpose |
-|---|---|---|---|
-| Login - Valid | POST | `/auth/login` | Verify successful login returns a valid access token |
-| Login - Invalid | POST | `/auth/login` | Verify incorrect credentials are rejected |
+🌍 Environments
 
-### 2. Products (CRUD)
-| Request | Method | Endpoint | Purpose |
-|---|---|---|---|
-| Get All Products | GET | `/products` | Retrieve full product list |
-| Get Single Product | GET | `/products/1` | Retrieve a specific product by ID |
-| Add Product | POST | `/products/add` | Create a new product (with Bearer Token) |
-| Update Product | PUT | `/products/1` | Update an existing product |
-| Delete Product | DELETE | `/products/1` | Delete a product |
+The base URL is stored in an environment variable instead of being hardcoded in every request:
 
-### 3. Security Testing
-| Request | Method | Endpoint | Purpose |
-|---|---|---|---|
-| Add Product - No Auth | POST | `/products/add` | Verify behavior when no authorization token is provided |
+Variable	Value
+base_url	https://dummyjson.com
 
----
+Requests use it like this: {{base_url}}/products. Switching to another environment (e.g. staging) only requires changing this one value.
 
-## ✅ Test Coverage
+🔐 Authentication Flow
+Login - Valid sends credentials and receives an accessToken
+The token is stored automatically in a collection variable:
+javascript
+pm.collectionVariables.set("token", jsonData.accessToken);
+Authenticated requests use it as a Bearer Token: {{token}}
+🐞 Findings
+Write operation accepted without a token (Informational)
 
-Each request includes automated assertions covering:
+POST /products/add returns 201 Created even when no Authorization token is sent.
 
-- **Status code validation** (200, 201, 400)
-- **Response body validation** (field values, data types, existence checks)
-- **Token management** — access token is automatically captured after login and reused across authenticated requests via Postman collection variables (`{{token}}`)
+Expected (in a production system): 401 Unauthorized
+Actual: 201 Created
 
-**Total: 8 requests | 16 automated test assertions**
+DummyJSON is a public sandbox that is intentionally open for practice, so this is expected here. The test Add Product - No Auth documents this known behavior. In a real system, a write operation that succeeds without authentication would be a high-severity security issue.
 
----
+🚀 How to Run
+Import api-testing-collection.json into Postman
+Import the environment file and select DummyJSON - Dev (top-right dropdown)
+Open Runner and run the Collection. Login - Valid must run first so the token is stored
+Optional (command line): newman run api-testing-collection.json -e dummyjson-dev.postman_environment.json
+📚 Concepts Practiced
+HTTP methods and status codes (200, 201, 400)
+Positive and negative test design
+Bearer Token authentication and collection variables
+Environments and the Collection Runner
+Distinguishing real bugs from spec-compliant behavior
+Writing professional bug reports
+👤 Author
 
-## 🔐 Authentication Flow
-
-1. `Login - Valid` sends credentials and receives an `accessToken`
-2. The token is automatically stored in a collection variable:
-   ```javascript
-   pm.collectionVariables.set("token", jsonData.accessToken);
-   ```
-3. Subsequent requests (e.g., `Add Product`) use this token via Bearer Authentication:
-   ```
-   Authorization: Bearer {{token}}
-   ```
-
----
-
-## 🐞 Findings
-
-### Missing Authorization Enforcement (Informational)
-
-While testing `POST /products/add`, it was observed that the request succeeds (**201 Created**) even without an Authorization token.
-
-**Severity:** High (if this were a production system with sensitive data)
-
-**Expected:** `401 Unauthorized` when no token is provided
-**Actual:** `201 Created` — request processed without any authentication check
-
-**Note:** This is expected behavior for DummyJSON, as it is a public sandbox API not designed to enforce strict authorization. However, this test demonstrates the importance of verifying that write operations (POST/PUT/DELETE) properly enforce authentication in real production systems.
-
----
-
-## 📚 Key Concepts Practiced
-
-- HTTP methods: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
-- Status codes: `200`, `201`, `400`, `404`
-- Positive and negative test case design
-- Bearer Token authentication
-- Postman collection variables
-- Writing and interpreting automated test assertions
-- Distinguishing between actual bugs and spec-compliant behavior
-- Professional bug report writing
-
----
-
-## 🚀 How to Run This Collection
-
-1. Import the `.postman_collection.json` file into Postman
-2. Run `Login - Valid` first to populate the `{{token}}` variable
-3. Run remaining requests individually, or use Postman's **Collection Runner** to execute all tests at once
-
----
-
-## 👤 Author
-
-Built as part of a self-directed learning journey into API Testing and QA fundamentals.
+Maram Alalyani — built as part of a self-directed learning path in API Testing and QA.
